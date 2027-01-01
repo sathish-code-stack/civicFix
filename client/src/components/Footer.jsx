@@ -8,7 +8,7 @@ const Footer = () => {
         <div className="grid gap-8 md:grid-cols-3">
           <div className="md:max-w-sm">
             <Link to="/dashboard" className="flex items-center gap-2 text-lg font-bold text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-800">
                 <Home className="h-5 w-5" />
               </span>
               CivicFix

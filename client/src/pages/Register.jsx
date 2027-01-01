@@ -19,7 +19,7 @@ const Register = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
+    <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-slate-100 p-4">
       <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
         <h2 className="text-2xl font-bold text-center text-indigo-700 mb-6">
           Citizen Registration
@@ -49,7 +49,7 @@ const Register = () => {
               value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })}/>
           </div>
 
-          <button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700 cursor-pointer text-white py-2 rounded-lg font-medium">
+          <button type="submit" className="w-full bg-cyan-800 hover:bg-cyan-900 cursor-pointer text-white py-2 rounded-lg font-medium">
             Register
           </button>
         </form>

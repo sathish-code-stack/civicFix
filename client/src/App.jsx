@@ -27,30 +27,32 @@ export default function App() {
           <Navbar />
           <Toaster position="top-center" />
           <main className="flex-1">
-            <Routes>
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
+            <div className="min-h-[calc(100vh-4rem)]">
+              <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
 
-              <Route path="/dashboard" element={<ProtectedRoute> <DashboardRouter /> </ProtectedRoute>}/>
-              <Route path="/profile" element={<ProtectedRoute> <Profile /> </ProtectedRoute>}/>
-              <Route path="/complaints/:id" element={<ProtectedRoute> <ComplaintDetails /> </ProtectedRoute>}/>
+                <Route path="/dashboard" element={<ProtectedRoute> <DashboardRouter /> </ProtectedRoute>}/>
+                <Route path="/profile" element={<ProtectedRoute> <Profile /> </ProtectedRoute>}/>
+                <Route path="/complaints/:id" element={<ProtectedRoute> <ComplaintDetails /> </ProtectedRoute>}/>
 
-              {/* Citizen */}
-              <Route path="/citizen/create" element={<ProtectedRoute allowedRoles={['Citizen']}> <CreateComplaint /> </ProtectedRoute>}/>
-              <Route path="/citizen/edit/:id" element={<ProtectedRoute allowedRoles={['Citizen']}> <EditComplaint /> </ProtectedRoute>}/>
-              <Route path="/citizen/complaints" element={<ProtectedRoute allowedRoles={['Citizen']}> <MyComplaints /> </ProtectedRoute>}/>
+                {/* Citizen */}
+                <Route path="/citizen/create" element={<ProtectedRoute allowedRoles={['Citizen']}> <CreateComplaint /> </ProtectedRoute>}/>
+                <Route path="/citizen/edit/:id" element={<ProtectedRoute allowedRoles={['Citizen']}> <EditComplaint /> </ProtectedRoute>}/>
+                <Route path="/citizen/complaints" element={<ProtectedRoute allowedRoles={['Citizen']}> <MyComplaints /> </ProtectedRoute>}/>
 
-              {/* Admin */}
-              <Route path="/admin/complaints" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminComplaints /> </ProtectedRoute>}/>
-              <Route path="/admin/workers" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminWorkers /> </ProtectedRoute> }/>
-              <Route path="/admin/citizens" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminCitizens /> </ProtectedRoute>}/>
-              <Route path="/admin/categories" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminCategories /> </ProtectedRoute>}/>
+                {/* Admin */}
+                <Route path="/admin/complaints" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminComplaints /> </ProtectedRoute>}/>
+                <Route path="/admin/workers" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminWorkers /> </ProtectedRoute> }/>
+                <Route path="/admin/citizens" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminCitizens /> </ProtectedRoute>}/>
+                <Route path="/admin/categories" element={<ProtectedRoute allowedRoles={['Admin']}> <AdminCategories /> </ProtectedRoute>}/>
 
-              {/* Worker */}
-              <Route path="/worker/complaints" element={<ProtectedRoute allowedRoles={['Worker']}> <WorkerComplaints /> </ProtectedRoute>}/>
+                {/* Worker */}
+                <Route path="/worker/complaints" element={<ProtectedRoute allowedRoles={['Worker']}> <WorkerComplaints /> </ProtectedRoute>}/>
 
-              <Route path="*" element={<Navigate to="/dashboard" replace />} />
-            </Routes>
+                <Route path="*" element={<Navigate to="/dashboard" replace />} />
+              </Routes>
+            </div>
           </main>
           <Footer />
         </div>

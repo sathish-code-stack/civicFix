@@ -24,45 +24,48 @@ const MyComplaints = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto p-6">
-      <h2 className="text-2xl font-bold mb-4">My Complaints</h2>
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
-        
-        <table className="w-full text-left text-sm">
+    <div className="mx-auto w-full max-w-6xl px-4 py-8">
+      <div className="mb-6">
+        <h2 className="text-2xl font-bold">My Complaints</h2>
+        <p className="mt-2 text-sm text-slate-500">View and manage the issues you have reported.</p>
+      </div>
+      <div className="overflow-x-auto rounded-xl bg-white shadow">
+        <table className="w-full min-w-175 text-left text-sm">
           <thead className="bg-slate-100">
             <tr>
-              <th className="p-3">ID</th>
-              <th className="p-3">Title</th>
-              <th className="p-3">Category</th>
-              <th className="p-3">Status</th>
-              <th className="p-3">Actions</th>
+              <th className="p-4">ID</th>
+              <th className="p-4">Title</th>
+              <th className="p-4">Category</th>
+              <th className="p-4">Status</th>
+              <th className="p-4">Actions</th>
             </tr>
           </thead>
           
           <tbody className="divide-y">
             {complaints.map((c) => (
               <tr key={c._id}>
-                <td className="p-3 font-mono">{c.complaintId}</td>
-                <td className="p-3">{c.title}</td>
-                <td className="p-3">{c.category}</td>
-                <td className="p-3">{c.status}</td>
-                <td className="p-3 space-x-3">
-                  
-                  <Link to={`/complaints/${c._id}`} className="text-indigo-600 hover:underline">
-                    View
-                  </Link>
+                <td className="p-4 font-mono">{c.complaintId}</td>
+                <td className="p-4">{c.title}</td>
+                <td className="p-4">{c.category}</td>
+                <td className="p-4">{c.status}</td>
+                <td className="p-4">
+                  <div className="flex flex-wrap gap-x-4 gap-y-2">
+                    <Link to={`/complaints/${c._id}`} className="text-indigo-600 hover:underline">
+                      View
+                    </Link>
 
-                  {c.status === 'Pending' && (
-                    <>
-                      <Link to={`/citizen/edit/${c._id}`} className="text-amber-600 hover:underline">
-                        Edit
-                      </Link>
+                    {c.status === 'Pending' && (
+                      <>
+                        <Link to={`/citizen/edit/${c._id}`} className="text-amber-600 hover:underline">
+                          Edit
+                        </Link>
 
-                      <button onClick={() => handleDelete(c._id)} className="text-red-600 hover:underline">
-                        Delete
-                      </button>
-                    </>
-                  )}
+                        <button onClick={() => handleDelete(c._id)} className="cursor-pointer text-red-600 hover:underline">
+                          Delete
+                        </button>
+                      </>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -70,7 +73,7 @@ const MyComplaints = () => {
         </table>
 
         {complaints.length === 0 && (
-          <p className="p-4 text-slate-500">No complaints found.</p>
+          <p className="border-t border-slate-100 p-6 text-center text-slate-500">No complaints found.</p>
         )}
 
       </div>

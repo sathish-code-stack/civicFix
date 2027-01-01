@@ -43,7 +43,7 @@ const AdminCategories = () => {
         <input required placeholder="New category name" className="border p-2 rounded flex-1"
           value={name} onChange={(e) => setName(e.target.value)}/>
         
-        <button className="bg-indigo-600 text-white px-4 py-2 rounded">Add</button>
+        <button className="bg-cyan-800 cursor-pointer text-white px-4 py-2 rounded">Add</button>
       </form>
 
       <ul className="bg-white rounded-xl shadow divide-y">
@@ -51,7 +51,7 @@ const AdminCategories = () => {
           <li key={cat._id} className="p-3 flex justify-between items-center">
             <span className="capitalize">{cat.name}</span>
             <button onClick={() => deleteCategory(cat._id)}
-              className="text-red-600 text-sm hover:underline">
+              className="cursor-pointer text-red-600 text-sm hover:underline">
               Delete
             </button>
           </li>

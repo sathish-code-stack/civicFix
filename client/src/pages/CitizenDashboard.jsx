@@ -2,20 +2,36 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
 import { PlusCircle, FileText } from 'lucide-react';
+import toast from 'react-hot-toast';
+import LoadingSpinner, { waitForMinimumSpinnerTime } from '../components/LoadingSpinner';
 
 const CitizenDashboard = () => {
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/complaints/citizen/dashboard').then((res) => setData(res.data));
+    const loadDashboard = async () => {
+      const startedAt = Date.now();
+      try {
+        const res = await api.get('/complaints/citizen/dashboard');
+        setData(res.data);
+      } catch (err) {
+        toast.error(err.response?.data?.message || 'Failed to load dashboard');
+      } finally {
+        await waitForMinimumSpinnerTime(startedAt);
+        setLoading(false);
+      }
+    };
+    loadDashboard();
   }, []);
 
-  if (!data) return <div className="p-6">Loading dashboard...</div>;
+  if (loading) return <LoadingSpinner label="Loading dashboard..." className="p-6" />;
+  if (!data) return <p className="p-6 text-center text-slate-600">Unable to load dashboard.</p>;
 
   const cards = [
     { label: 'Total', value: data.stats.total, color: 'bg-blue-100 text-blue-800' },
     { label: 'Pending', value: data.stats.pending, color: 'bg-yellow-100 text-yellow-800' },
-    { label: 'In Progress', value: data.stats.inProgress, color: 'bg-indigo-100 text-indigo-800' },
+    { label: 'In Progress', value: data.stats.inProgress, color: 'bg-blue-50 text-black' },
     { label: 'Resolved', value: data.stats.resolved, color: 'bg-green-100 text-green-800' },
     { label: 'Closed', value: data.stats.closed, color: 'bg-gray-200 text-gray-800' },
   ];
@@ -24,7 +40,7 @@ const CitizenDashboard = () => {
     <div className="max-w-6xl mx-auto p-6">
       <div className="flex justify-between items-center mb-6">
         <h1 className="text-2xl font-bold">Citizen Dashboard</h1>
-        <Link to="/citizen/create" className="flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700">
+        <Link to="/citizen/create" className="flex items-center gap-2 bg-cyan-800 text-white px-4 py-2 rounded-lg hover:bg-cyan-900">
           <PlusCircle className="w-5 h-5" /> Report New Issue
         </Link>
       </div>

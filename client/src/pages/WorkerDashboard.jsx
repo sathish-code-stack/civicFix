@@ -1,15 +1,31 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../api/axios';
+import toast from 'react-hot-toast';
+import LoadingSpinner, { waitForMinimumSpinnerTime } from '../components/LoadingSpinner';
 
 const WorkerDashboard = () => {
   const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/worker/dashboard').then((res) => setData(res.data));
+    const loadDashboard = async () => {
+      const startedAt = Date.now();
+      try {
+        const res = await api.get('/worker/dashboard');
+        setData(res.data);
+      } catch (err) {
+        toast.error(err.response?.data?.message || 'Failed to load dashboard');
+      } finally {
+        await waitForMinimumSpinnerTime(startedAt);
+        setLoading(false);
+      }
+    };
+    loadDashboard();
   }, []);
 
-  if (!data) return <div className="p-6">Loading...</div>;
+  if (loading) return <LoadingSpinner label="Loading dashboard..." className="p-6" />;
+  if (!data) return <p className="p-6 text-center text-slate-600">Unable to load dashboard.</p>;
 
   return (
     <div className="max-w-6xl mx-auto p-6">

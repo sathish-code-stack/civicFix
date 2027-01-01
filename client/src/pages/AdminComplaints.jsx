@@ -71,14 +71,14 @@ const AdminComplaints = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto p-6">
-      <h2 className="text-2xl font-bold mb-4">Manage All Complaints</h2>
+    <div className="mx-auto w-full max-w-6xl px-4 py-8">
+      <h2 className="mb-6 text-left text-2xl font-bold">Manage All Complaints</h2>
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-3 mb-4">
-        <input placeholder="Search title, ID, location..." className="border p-2 rounded"
+      <div className="mb-6 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <input placeholder="Search title, ID, location..." className="w-full rounded border p-2"
           value={filters.search} onChange={(e) => setFilters({ ...filters, search: e.target.value })}/>
         
-        <select className="border p-2 rounded" value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
+        <select className="w-full cursor-pointer rounded border p-2" value={filters.status} onChange={(e) => setFilters({ ...filters, status: e.target.value })}>
           <option value="">All Statuses</option>
           {['Pending', 'Assigned', 'In Progress', 'Resolved', 'Closed', 'Rejected'].map((s) => (
             <option key={s} value={s}>
@@ -87,7 +87,7 @@ const AdminComplaints = () => {
           ))}
         </select>
         
-        <select className="border p-2 rounded" value={filters.priority}
+        <select className="w-full cursor-pointer rounded border p-2" value={filters.priority}
           onChange={(e) => setFilters({ ...filters, priority: e.target.value })}>
           <option value="">All Priorities</option>
           {['Low', 'Medium', 'High'].map((p) => (
@@ -97,11 +97,11 @@ const AdminComplaints = () => {
           ))}
         </select>
         
-        <input placeholder="Filter by category" className="border p-2 rounded" value={filters.category}
+        <input placeholder="Filter by category" className="w-full rounded border p-2" value={filters.category}
           onChange={(e) => setFilters({ ...filters, category: e.target.value })}/>
       </div>
 
-      <div className="bg-white rounded-xl shadow overflow-x-auto">
+      <div className="w-full overflow-x-auto rounded-xl bg-white shadow">
         <table className="w-full text-sm text-left">
           <thead className="bg-slate-100">
             <tr>
@@ -119,7 +119,7 @@ const AdminComplaints = () => {
             {complaints.map((c) => (
               <tr key={c._id}>
                 <td className="p-3 font-mono">
-                  <Link to={`/complaints/${c._id}`} className="text-indigo-600 hover:underline">
+                  <Link to={`/complaints/${c._id}`} className="text-cyan-800 hover:underline">
                     {c.complaintId}
                   </Link>
                 </td>
@@ -129,7 +129,7 @@ const AdminComplaints = () => {
                 <td className="p-3">
                   <select value={c.priority}
                     onChange={(e) => updatePriority(c._id, e.target.value)}
-                    className="border rounded p-1" >
+                    className="cursor-pointer rounded border p-1" >
                     {['Low', 'Medium', 'High'].map((p) => (
                       <option key={p} value={p}>
                         {p}
@@ -141,7 +141,7 @@ const AdminComplaints = () => {
                 <td className="p-3">
                   <select defaultValue={c.assignedWorker?._id || ''}
                     onChange={(e) => assignWorker(c._id, e.target.value)}
-                    className="border rounded p-1">
+                    className="cursor-pointer rounded border p-1">
                     <option value="">Select Worker</option>
                     {workers
                       .filter((w) => w.isActive)
@@ -155,7 +155,7 @@ const AdminComplaints = () => {
                 
                 <td className="p-3 space-x-2">
                   {c.status === 'Pending' && (
-                    <button onClick={() => rejectComplaint(c._id)} className="text-red-600 hover:underline">
+                    <button onClick={() => rejectComplaint(c._id)} className="cursor-pointer text-red-600 hover:underline">
                       Reject
                     </button>
                   )}

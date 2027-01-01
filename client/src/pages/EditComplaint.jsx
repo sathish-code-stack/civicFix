@@ -84,7 +84,7 @@ const EditComplaint = () => {
           Note: Images cannot be changed after creation.
         </p>
 
-        <button className="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
+        <button className="cursor-pointer bg-cyan-800 text-white px-6 py-2 rounded-lg hover:bg-cyan-900">
           Save Changes
         </button>
       </form>
