@@ -60,7 +60,7 @@ const CitizenDashboard = () => {
             <FileText className="w-5 h-5" /> Recent Complaints
           </h2>
 
-          <Link to="/citizen/complaints" className="text-indigo-600 text-sm hover:underline">
+          <Link to="/citizen/complaints" className="text-cyan-800 text-sm hover:underline">
             View All
           </Link>
           
@@ -73,7 +73,7 @@ const CitizenDashboard = () => {
               <li key={c._id} className="py-3 flex justify-between items-center">
                 <div>
 
-                  <Link to={`/complaints/${c._id}`} className="font-semibold text-indigo-600 hover:underline">
+                  <Link to={`/complaints/${c._id}`} className="font-semibold text-cyan-800 hover:underline">
                     {c.complaintId} - {c.title}
                   </Link>
                   <p className="text-xs text-slate-500">

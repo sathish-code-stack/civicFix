@@ -49,7 +49,7 @@ const WorkerDashboard = () => {
       <div className="bg-white p-6 rounded-xl shadow">
         <div className="flex justify-between mb-4">
           <h2 className="font-bold">Recent Assignments</h2>
-          <Link to="/worker/complaints" className="text-indigo-600 text-sm hover:underline">
+          <Link to="/worker/complaints" className="text-cyan-800 text-sm hover:underline">
             View All
           </Link>
         </div>
@@ -57,7 +57,7 @@ const WorkerDashboard = () => {
         <ul className="divide-y">
           {data.recent.map((c) => (
             <li key={c._id} className="py-2 flex justify-between items-center">
-              <Link to={`/complaints/${c._id}`} className="text-indigo-600 hover:underline">
+              <Link to={`/complaints/${c._id}`} className="text-cyan-800 hover:underline">
                 {c.complaintId} — {c.title}
               </Link>
               <span className="text-xs bg-slate-100 px-2 py-1 rounded">{c.status}</span>

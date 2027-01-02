@@ -21,7 +21,7 @@ const Register = () => {
   return (
     <div className="flex min-h-[calc(100vh-4rem)] items-center justify-center bg-slate-100 p-4">
       <div className="bg-white p-8 rounded-xl shadow-md w-full max-w-md">
-        <h2 className="text-2xl font-bold text-center text-indigo-700 mb-6">
+        <h2 className="text-2xl font-bold text-center text-cyan-800 mb-6">
           Citizen Registration
         </h2>
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -56,7 +56,7 @@ const Register = () => {
         
         <p className="text-center text-sm mt-4">
           Already have an account?{' '}
-          <Link to="/login" className="text-indigo-600 font-medium hover:underline">
+          <Link to="/login" className="text-cyan-800 font-medium hover:underline">
             Login
           </Link>
         </p>
